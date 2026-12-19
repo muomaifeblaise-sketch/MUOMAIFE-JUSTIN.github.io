@@ -1,0 +1,73 @@
+
+/* ===== v49: Plixie desktop layout, button sizing, dot/sparkle clean-up ===== */
+.tmk{display:inline-block;flex:none;width:14px;height:14px;background:var(--tmk) center/contain no-repeat}
+
+/* 1. Dots -> Templix cat mark (or removed) */
+.dxsn i,.dxw.dtd .dtd-tag i,.dxw.dcv .live i,.islpill .islpd{width:14px!important;height:14px!important;border-radius:0!important;background:var(--tmk) center/contain no-repeat!important;box-shadow:none!important;animation:none!important}
+.dxsn{gap:7px}
+.dxlogo .dxon,.dxgs,.dxmasb i,body.dx-ds .dsplxb i,.mk-c{display:none!important}
+body.dx-ds .dsplxb:before{display:none!important;animation:none!important}
+/* Design Studio Plixie tooltip: neutral instead of lime block */
+body.dx-ds .dsplxb .tp{background:var(--s2);color:var(--cream);border:1px solid var(--line);box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}
+body.dx-ds .dsplxb .tp:after{background:var(--s2);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* Sparkle glyph (the generic AI star) -> Templix mark */
+svg.i[data-fx=spark]{background:var(--tmk) center/contain no-repeat;fill:none!important;stroke:none!important}
+svg.i[data-fx=spark] *{display:none}
+/* Start a Play (top bar): no purple glow on hover */
+#dxtop .btn,#dxtop .btn:hover,#dxtop .btn:focus-visible{box-shadow:none!important}
+#dxtop .btn:hover{transform:none;filter:brightness(1.08)}
+
+/* 2. Plixie page: one clean centred column */
+#pfx .dxdec{display:none!important}
+#pfx .dxdec span{display:none!important}
+@media(min-width:1360px){
+ #pfx .dxdec{display:block!important}
+ #pfx .dxdec .d1{left:auto;right:calc(50% + 390px);top:14%}
+ #pfx .dxdec .d2{left:auto;right:calc(50% + 410px);bottom:8%}
+ #pfx .dxdec .d3{right:auto;left:calc(50% + 390px);top:18%}
+}
+#pfx .pf-s{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}#pfx .pf-s::-webkit-scrollbar{display:none}
+#pfx .pf-sc{min-height:0;padding-bottom:40px;overflow:visible;flex:none}
+#pfx .pf-s>.pf-sc{flex:1 0 auto}
+#pfx .pf-bar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--pl-bg) 70%,transparent)}
+#pfx .pf-in,#pfx .pf-se,#pfx .pf-nsy,#pfx .pf-own,#pfx .pf-list{max-width:none;margin-left:0;margin-right:0}
+#pfx .pf-list{margin:18px 20px 0}
+#pfx .pf-oh,#pfx .pf-ph{padding-left:0;padding-right:0}
+#pfx .pf-oh .pf-t{font-size:30px}
+#pfx .pf-qh:before{content:"";position:absolute;left:-14px;bottom:-8px;width:230px;height:150px;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,rgba(138,75,250,.5),transparent 70%);pointer-events:none}
+#pfx .pf-qh .pf-cat{z-index:1}
+/* Sparkles around the mascot -> logo marks */
+#pfx .pf-tw svg{display:none}
+#pfx .pf-tw .tmk{display:block}
+
+/* 3. Buttons: natural size, text-fit, never stretched edge to edge */
+#pfx .pf-cta{width:auto;min-width:240px;height:48px;padding:0 34px}
+#pfx .pf-btn2{display:flex;width:auto;min-width:200px;height:42px;padding:0 26px;margin:10px auto 0}
+#pfx .pf-card2 .pf-cta{margin:4px auto 0}
+#pfx .pf-ec{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#pfx .pf-ec button{width:auto;min-width:150px;height:40px;padding:0 22px}
+#pfx .pf-fol{height:30px;padding:0 16px}
+#pfx .pf-j{grid-template-columns:repeat(4,minmax(0,1fr))}
+#pfx .pf-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pfx .pf-card{min-height:84px}
+#pfx .pf-card>.ch{display:none}
+#pfx .pf-chip{height:36px;padding:0 16px}
+#pfx .pf-hs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#pfx .pf-hs .pf-tp{width:auto;height:104px}
+#pfx .pf-se button svg{display:none}
+#pfx .pf-se button:after{content:"";display:block;width:18px;height:18px;background:var(--tmk) center/contain no-repeat}
+#pfx .pf-pr{width:100%;padding:11px 16px}
+#pfx .pf-go{flex:none}
+@media(max-height:820px){#pfx .pf-hero{zoom:.72;margin-bottom:-4px}#pfx .pf-wel .pf-t{font-size:32px}#pfx .pf-wel p.d{margin-top:8px;font-size:12.5px}#pfx .pf-list{margin-top:12px}#pfx .pf-foot{padding-top:14px;padding-bottom:22px}#pfx .pf-hh{zoom:.8}}
+/* Design Studio: logo cat in the theme's bright accent (never black); white eyes kept */
+body.dx-ds .islpill .islpd,body.dx-ds .tmk,body.dx-ds svg.i[data-fx=spark]{
+ background-color:#fff!important;background-image:linear-gradient(var(--lime),var(--lime)),var(--tmk)!important;background-size:100% 100%,contain!important;background-position:center,center!important;background-repeat:no-repeat!important;background-blend-mode:multiply,difference!important;
+ -webkit-mask:var(--tmk) center/contain no-repeat;mask:var(--tmk) center/contain no-repeat}
+body.dx-ds .islpill .islpd{width:16px!important;height:16px!important}
+/* Plixie Sparks page + generic stretched buttons on desktop */
+#s-ai .btn,.dxc.pl2 .btn{width:auto;min-width:180px;padding:0 28px;height:46px;display:inline-flex}
+#s-ai .field{max-width:none}
+@media(min-width:760px){
+ .sx-foot .btn,#s-create .sc>.btn:not(.arcs),.dxhint .btn{width:auto;min-width:200px;padding-left:28px;padding-right:28px}
+ .ft .btn,.sh .btn:not(.full){width:auto;min-width:200px}
+}

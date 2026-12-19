@@ -1,0 +1,33 @@
+
+/* ===== v40: plugin carousel, tidy community grid, pop-out hovers that never glitch ===== */
+.nhsw{position:relative;min-width:0}
+#s-news .sc>.nhsw{grid-column:1/-1}
+.nhsw .nhs,#s-news .nhsw .nhs{display:flex!important;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;margin:-12px -8px -4px;padding:14px 8px 20px;scrollbar-width:none}
+.nhsw .nhs::-webkit-scrollbar{display:none}
+/* plugin cards: text on top, illustration in its own space underneath */
+.nc.pl{flex:none;width:208px;min-height:232px;padding:14px 14px 104px;scroll-snap-align:start}
+.nc.pl b{max-width:100%;margin:10px 0 4px}
+.nc.pl small{max-width:100%}
+.nc.pl img{right:10px;bottom:8px;width:92px;height:92px;object-fit:contain;rotate:-6deg}
+.nhs-a{position:absolute;top:50%;z-index:7;width:38px;height:38px;margin-top:-19px;border-radius:50%;display:none;place-items:center;background:var(--s1);color:var(--cream);border:1px solid var(--line);box-shadow:0 10px 24px -10px rgba(0,0,0,.7);transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s,background .2s,color .2s}
+.nhs-a.l{left:-14px}.nhs-a.r{right:-14px}
+.nhs-a.off{opacity:0;pointer-events:none}
+.nhs-a:hover{background:var(--pur);color:var(--ont,#0b0b0b);transform:scale(1.1)}
+@media(hover:hover) and (min-width:501px){.nhs-a{display:grid}}
+/* community work: an even, responsive grid; the save button lives inside the image */
+.nm,#s-news .nm{display:grid!important;columns:auto!important;grid-template-columns:repeat(auto-fill,minmax(168px,1fr))!important;gap:20px 16px!important}
+.nm>*{margin:0!important}
+.nm .tp .im,.nm .tp .cp,.nm .tp:nth-child(n) .im{aspect-ratio:4/5!important;width:100%;height:auto;border-radius:16px}
+.nm .tp b{margin-top:10px;padding-right:0;font:600 13px/1.25 var(--hd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm .tp .xs{display:block;margin-top:2px}
+.nm .tp .bm{top:auto;right:8px;bottom:52px;width:32px;height:32px;border-radius:50%;background:rgba(11,11,11,.58);color:#fff;z-index:3;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nm .tp .bm.on{background:rgba(11,11,11,.8)}
+/* pop-out hovers: grow from the centre so the pointer never slips off the edge, and sit above neighbours */
+@media(hover:hover) and (min-width:501px){
+.nc,.nst button,.tpt,.tile{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s!important}
+.nc:hover,.nst button:hover,.tpt:hover,.tile:hover{transform:scale(1.04);box-shadow:0 18px 30px -16px rgba(0,0,0,.65);z-index:6}
+.nc:hover:active,.nst button:hover:active{transform:scale(.98)}
+.btn:not(.arcs):hover{transform:scale(1.04)}
+.btn:not(.arcs):hover:active{transform:scale(.97)}
+.pill2:hover,.dxmq button:hover{transform:scale(1.05)}
+}

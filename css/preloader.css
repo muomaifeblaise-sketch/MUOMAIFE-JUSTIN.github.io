@@ -1,0 +1,12 @@
+/* Preloader (js/preloader.js). Brand-blue sheet, inset pill, bold cream number.
+   Colours: sheet = --blue (#2a4089), number = cream (#f4f3ef). Size: .pl-pill width/height. */
+html.pl-lock,html.pl-lock body{overflow:hidden;height:100%;overscroll-behavior:none}
+#pl{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#2a4089;will-change:transform;touch-action:none}
+#pl::after{content:"";position:absolute;left:-10vw;right:-10vw;top:calc(100% - 1px);height:clamp(60px,14vw,220px);background:#2a4089;border-radius:0 0 50% 50%/0 0 100% 100%}
+.pl-pill{position:relative;width:clamp(150px,20vw,214px);height:clamp(104px,13.8vw,148px);border-radius:clamp(44px,6vw,62px);overflow:hidden;
+  background:linear-gradient(180deg,#203473 0%,#27408a 24%,#2f4a9c 100%);
+  box-shadow:inset 0 5px 7px -1px rgba(6,10,40,.6),inset 0 1px 1px rgba(6,10,40,.5),inset 0 -3px 4px rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.12)}
+.pl-n{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(52px,7.4vw,80px)/1 "Gabarito","SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif;color:#f4f3ef;font-variant-numeric:tabular-nums;letter-spacing:-.02em;transform-origin:50% 60%;will-change:transform}
+.pl-n.ghost{pointer-events:none}
+html.pl-on .hword span{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#pl::after{display:none}}

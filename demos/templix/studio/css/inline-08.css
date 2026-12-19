@@ -1,0 +1,38 @@
+
+/* What's new on Templix */
+.nhero{position:relative;border-radius:30px;overflow:hidden;border:3px solid #0b0b0b;box-shadow:0 8px 0 rgba(250,248,243,.09)}
+.nbar{position:absolute;top:13px;left:18px;right:18px;display:flex;gap:5px;z-index:3;pointer-events:none}
+.nbar i{flex:1;height:4px;border-radius:9px;background:rgba(11,11,11,.2);overflow:hidden}
+.nbar i.d{background:#0b0b0b}.nbar i.on:after{content:"";display:block;height:100%;background:#0b0b0b;animation:nfill 3.6s linear}
+@keyframes nfill{from{width:0}}
+.nsl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.nsl::-webkit-scrollbar{display:none}
+.nslide{flex:none;width:100%;scroll-snap-align:start;height:236px;padding:36px 18px 18px;position:relative;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.nslide em,.nc em{font:700 11px var(--bd);font-style:normal;background:#fff;color:#0b0b0b;border:2px solid #0b0b0b;border-radius:99px;padding:3px 10px;align-self:flex-start}
+.nslide b{font:700 26px/1.06 var(--hd);letter-spacing:-.02em;max-width:64%;margin:10px 0 6px}
+.nslide small{font:500 12px/1.35 var(--bd);max-width:56%;opacity:.75}
+.nslide img{position:absolute;right:-16px;bottom:-12px;width:156px;rotate:-8deg;pointer-events:none}
+.nsl-more{position:absolute;right:14px;top:26px;z-index:3;width:34px;height:34px;border-radius:50%;background:#0b0b0b;color:#fff;display:grid;place-items:center;pointer-events:none}
+.nc{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:140px;padding:14px;border:3px solid #0b0b0b;border-radius:24px;overflow:hidden;width:100%}
+.nc b{font:700 17px/1.1 var(--hd);letter-spacing:-.01em;margin:10px 0 4px;max-width:70%}.nc small{font:500 11px/1.3 var(--bd);opacity:.72;max-width:64%}
+.nc img{position:absolute;right:-12px;bottom:-12px;width:92px;rotate:-8deg;pointer-events:none}
+.nc.big{min-height:196px}.nc.big b{font-size:24px;max-width:62%}.nc.big img{width:140px}
+.nc.pl{width:158px;flex:none;min-height:176px}.nc.pl b,.nc.pl small{max-width:100%}.nc.pl img{width:84px;right:-8px;bottom:-10px}
+.nhs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px}.nhs::-webkit-scrollbar{display:none}
+.nm{columns:2;column-gap:12px}.nm>*{break-inside:avoid;margin-bottom:14px;display:block}
+.nm .tp:nth-child(3n+2) .im{aspect-ratio:1}.nm .tp:nth-child(3n) .im{aspect-ratio:4/5}.nm .tp:nth-child(4n+1) .im{aspect-ratio:3/4.4}
+.nsec .h3{font-size:18px}
+.ni{display:flex;gap:12px;align-items:center;padding:12px;width:100%;text-align:left;margin-bottom:10px}
+.ni .th{width:62px;height:78px;border-radius:14px;overflow:hidden;flex:none}.ni .th .im{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0}
+.ni b{display:block;font:600 14px/1.25 var(--hd)}
+.nst{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nst button{border:3px solid #0b0b0b;border-radius:22px;padding:14px;text-align:left;color:#0b0b0b;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.nst b{font:700 34px/1 var(--hd)}.nst span{font:600 12px var(--bd)}
+.ndh{position:relative;height:240px;border:3px solid #0b0b0b;border-radius:30px;overflow:hidden;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:16px}
+.ndh b{font:700 28px/1.05 var(--hd);letter-spacing:-.02em;max-width:64%;margin:10px 0 0}.ndh em{font:700 11px var(--bd);font-style:normal;background:#fff;color:#0b0b0b;border:2px solid #0b0b0b;border-radius:99px;padding:3px 10px;align-self:flex-start}
+.ndh img{position:absolute;right:-14px;bottom:-14px;width:168px;rotate:-8deg}
+.npt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font:400 14px/1.4 var(--bd)}
+.npt i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c,var(--lime));color:#0b0b0b;display:grid;place-items:center}.npt i svg{width:14px;height:14px;stroke-width:2.6}
+.nrp{padding:12px 14px;margin-bottom:8px}.nrp b{font:600 13px var(--hd)}.nrp p{font:400 13px/1.4 var(--bd);color:var(--t2);margin-top:3px}
+.ncta{display:flex;gap:10px;margin:18px 0 4px}.ncta .btn{flex:1}.ncta .ib{width:48px;height:48px;border-radius:16px;background:var(--s2)}
+.ncta .btn.done{background:var(--lime);color:#0b0b0b}
+@media(prefers-reduced-motion:reduce){.nbar i.on:after{animation:none;width:100%}}

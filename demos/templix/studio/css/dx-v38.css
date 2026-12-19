@@ -1,0 +1,7 @@
+
+/* ===== v38: card options open only when the three-dots button is clicked, never on hover ===== */
+@media(hover:hover){
+.cmh:hover:not(.cmon)>.cm{opacity:0;visibility:hidden;transition-delay:0s}
+.cmh:hover:not(.cmon) .cmv,.cmh:hover:not(.cmon) .cmb{animation:none}
+.cmh.cmon>.cm{opacity:1;visibility:visible;transition-delay:0s}
+}

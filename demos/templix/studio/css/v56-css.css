@@ -1,0 +1,58 @@
+
+/* ===== v56: AI skeletons, flat Plixie illustration with a tiny idle animation, Layers right-click ===== */
+
+/* ---- 1. AI skeleton: shows where AI-made things are about to land ---- */
+#aisk{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:40}
+.aisk{position:absolute;box-sizing:border-box;overflow:hidden;border-radius:calc(10px/var(--z));
+ background:rgba(150,140,175,.13);border:calc(1.5px/var(--z)) dashed rgba(148,100,245,.55);
+ opacity:0;transform:scale(.97);transition:opacity .22s ease,transform .32s cubic-bezier(.34,1.4,.5,1)}
+.aisk.on{opacity:1;transform:none}
+.aisk.out{opacity:0;transform:scale(1.015);transition:opacity .22s ease,transform .22s ease}
+.aisk:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);
+ transform:translateX(-100%);animation:aiSh 1.4s ease-in-out infinite}
+.aisk i{position:absolute;display:block;border-radius:999px;background:rgba(150,140,175,.38);animation:aiPu 1.4s ease-in-out infinite}
+.aisk i.blk{border-radius:calc(8px/var(--z))}
+.aisk i.d2{animation-delay:.18s}.aisk i.d3{animation-delay:.36s}
+.aisk.k-ellipse{border-radius:50%}
+.aisk.k-shape i.mid{left:22%;top:22%;width:56%;height:56%;border-radius:inherit;background:rgba(150,140,175,.22)}
+.aisk.k-text{border-style:solid;border-color:rgba(148,100,245,.35);background:rgba(150,140,175,.07)}
+.aisk.k-image svg{position:absolute;left:50%;top:50%;width:30%;height:30%;max-width:calc(120px);transform:translate(-50%,-50%);fill:rgba(150,140,175,.5);animation:aiPu 1.4s ease-in-out infinite}
+.aisk.k-frame{border-radius:calc(14px/var(--z));background:rgba(150,140,175,.12)}
+.aisk .chip{position:absolute;left:50%;bottom:calc(14px/var(--z));transform:translateX(-50%);display:flex;align-items:center;gap:calc(7px/var(--z));
+ padding:calc(6px/var(--z)) calc(12px/var(--z));border-radius:99px;background:rgba(21,21,21,.78);color:#FAF8F3;
+ font:600 calc(12px/var(--z))/1 var(--bd);white-space:nowrap}
+.aisk .chip u{display:flex;gap:calc(3px/var(--z))}
+.aisk .chip u b{width:calc(5px/var(--z));height:calc(5px/var(--z));border-radius:50%;background:var(--lime);animation:aiDot 1s ease-in-out infinite}
+.aisk .chip u b:nth-child(2){animation-delay:.15s}.aisk .chip u b:nth-child(3){animation-delay:.3s}
+.ds.lightcv .aisk{background:rgba(110,100,140,.1)}
+.ds.lightcv .aisk i{background:rgba(110,100,140,.28)}
+@keyframes aiSh{to{transform:translateX(100%)}}
+@keyframes aiPu{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes aiDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(calc(-2px/var(--z)))}}
+.dsl.aiph{opacity:0!important;pointer-events:none!important}
+.dsf.aiph .dsfb{opacity:0!important}
+.dsl.aiin{animation:aiIn .45s cubic-bezier(.34,1.4,.5,1) both}
+.dsf.aiin .dsfb{animation:aiInF .5s ease both}
+@keyframes aiIn{from{opacity:0;transform:scale(.94)}}
+@keyframes aiInF{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.aisk:after,.aisk i,.aisk svg,.aisk .chip u b{animation:none!important}.dsl.aiin,.dsf.aiin .dsfb{animation:none}}
+
+/* ---- 2. Plixie illustration: plain cat, no glow, no circle, a very small idle animation ---- */
+body.dx-ds .dsplxb{background:none!important;border:0!important;box-shadow:none!important;width:72px;height:72px;filter:none!important}
+body.dx-ds .dsplxb:before{display:none!important}
+body.dx-ds .dsplxb img{width:60px;height:60px;border-radius:0;filter:none!important;transform-origin:50% 88%;
+ animation:plxBob 3.4s ease-in-out infinite,plxWig 7s ease-in-out infinite}
+body.ai-working .dsplxb img{animation:plxBob 1s ease-in-out infinite,plxWig 1.6s ease-in-out infinite}
+#dsplx img{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;filter:none!important}
+.plxcat{filter:none!important;animation:plxBob 3.4s ease-in-out infinite,plxWig 7s ease-in-out infinite!important;transform-origin:50% 88%}
+@keyframes plxBob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes plxWig{0%,58%,100%{rotate:0deg}64%{rotate:-6deg}70%{rotate:5deg}76%{rotate:-3deg}82%{rotate:0deg}}
+@media(prefers-reduced-motion:reduce){body.dx-ds .dsplxb img,body.ai-working .dsplxb img,.plxcat{animation:none!important}}
+
+/* ---- Plixie splash v58b: the old loader, Plixie inside. No glow, no outline box. ---- */
+.sp-plx{position:absolute;left:50%;top:57%;width:80%;transform:translate(-50%,-50%)}.sp-plx svg{display:block;width:100%;height:auto;overflow:visible}
+.sp-spark{background:var(--pur)}
+.splash-rider{top:auto;bottom:6px;width:42px;transform:translateX(-50%)}
+.splash-rider svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+.hplx{position:absolute;right:-4px;top:6px;width:104px;z-index:1}.hplx svg{display:block;width:100%;height:auto;overflow:visible}
+.px.shake,.px.sq{animation:none!important}.px{overflow:visible}

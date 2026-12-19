@@ -1,0 +1,63 @@
+
+/* ===== v29: clean, flat, no glow. Desktop fixes ===== */
+.ibc{flex:none;aspect-ratio:1/1}
+@media(min-width:501px){
+/* sidebar: the logo IS the Plixie button */
+.dxlogo{background:none;border:0;cursor:pointer;width:100%;text-align:left;color:inherit;border-radius:14px}
+.dxlogo:focus-visible{outline:2px solid var(--pur);outline-offset:2px}
+.dxlogo .dxon{position:absolute;left:34px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--lime);border:2px solid var(--s1)}
+/* top bar & studio floating bars: solid, no frosted blur */
+#dxtop{background:var(--ink)}
+body.dx-ds .dstop,body.dx-ds .dsdock,body.dx-ds .dsrail,body.dx-ds .dszc,body.dx-ds .dssheet,.dszc,.dsrail,.dshp{background:var(--s1)}
+.dsctx button{background:var(--s1)}
+/* quick actions: square icon tiles, calm hover */
+.dxa-qa .qa{gap:12px;padding:12px 14px;min-width:0;line-height:1.25;border-radius:16px}
+.dxa-qa .qa .ibc{width:42px;height:42px;border-radius:13px}
+.dxa-qa .qa .ibc svg.i{width:21px;height:21px;stroke-width:1.6}
+.dxa-qa .qa:after{display:none}
+.dxa-qa .qa .ibc{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+/* Today's Play */
+.dxw.dtd{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,40%,300px);column-gap:24px;align-items:stretch;min-height:284px;padding:30px 32px;border:0;border-radius:28px;background:var(--pur);color:var(--onp,#0A0A0A);isolation:isolate}
+.dxw.dtd:before,.dxw.dtd:after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(10,10,10,.13);pointer-events:none;z-index:0;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.dxw.dtd:before{width:300px;height:300px;right:-70px;top:-90px}
+.dxw.dtd:after{width:190px;height:190px;right:-15px;top:-35px}
+.dxw.dtd .dtd-l{display:flex;flex-direction:column;align-items:flex-start;min-width:0;position:relative;z-index:2}
+.dxw.dtd .dtd-tag{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border-radius:99px;background:rgba(10,10,10,.12);font:600 12px var(--bd);white-space:nowrap}
+.dxw.dtd .dtd-tag i{width:7px;height:7px;border-radius:50%;background:#0A0A0A;animation:dxpulse 1.6s infinite}
+.dxw.dtd .dtd-tag em{font-style:normal;opacity:.6;padding-left:8px;border-left:1px solid rgba(10,10,10,.25)}
+.dxw.dtd h2{font:700 clamp(26px,2.4vw,36px)/1.06 var(--hd);letter-spacing:-.03em;max-width:15ch;margin:18px 0 auto;position:relative;z-index:2;text-wrap:balance}
+.dxw.dtd .pill2{margin-top:24px;height:44px;padding:0 20px;border-radius:14px;gap:10px;font:600 14px var(--hd);transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s}
+.dxw.dtd .pill2 svg{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.dxw.dtd .fan{position:relative;inset:auto;top:auto;right:auto;width:100%;height:auto;min-height:230px;align-self:stretch;z-index:1}
+.dxw.dtd .fan img{position:absolute;height:auto;width:42%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 10px 18px -10px rgba(0,0,0,.45);transition:transform .7s cubic-bezier(.22,1,.36,1);animation:dxfan .9s cubic-bezier(.34,1.4,.64,1) backwards}
+.dxw.dtd .fan img:nth-child(1){left:0;top:24%;transform:rotate(-9deg);z-index:1}
+.dxw.dtd .fan img:nth-child(2){left:29%;top:2%;transform:rotate(3deg);z-index:3;animation-delay:.12s}
+.dxw.dtd .fan img:nth-child(3){left:56%;top:26%;transform:rotate(10deg);z-index:2;animation-delay:.24s}
+@media(max-width:640px){.dxw.dtd{grid-template-columns:1fr;min-height:0}.dxw.dtd .fan{min-height:200px;margin-top:20px}}
+}
+@media(hover:hover) and (min-width:501px){
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.card:hover,.tx-row:hover,.rw:hover{border-color:color-mix(in srgb,var(--cream) 22%,var(--line));background:var(--s2);transform:translateY(-2px)}
+.qa:hover{background:var(--s2)}
+.dxw:hover{border-color:color-mix(in srgb,var(--cream) 18%,var(--line));transform:translateY(-2px)}
+.dxw.dtd:hover{transform:translateY(-3px)}
+.tp:hover .im,.tp:hover .cp{transform:translateY(-4px) scale(1.02)}
+.dxrc button:hover img{transform:scale(1.03)}
+.dxhint:hover,#s-create .opt:hover{transform:translateY(-2px)}
+.dxcc:hover{transform:translateY(-3px)}
+.dxw.dtd:hover:before{transform:scale(1.1) translate(-6px,6px)}
+.dxw.dtd:hover:after{transform:scale(1.14) translate(-4px,4px)}
+.dxw.dtd:hover .fan img:nth-child(1){transform:translate(-12px,8px) rotate(-14deg)}
+.dxw.dtd:hover .fan img:nth-child(2){transform:translateY(-12px) rotate(1deg) scale(1.05)}
+.dxw.dtd:hover .fan img:nth-child(3){transform:translate(12px,8px) rotate(15deg)}
+.dxw.dtd:hover .pill2 svg{transform:translateX(4px)}
+.dxw.dtd .pill2:hover{transform:translateY(-2px);background:#000}
+.dxa-qa .qa:hover .ibc{transform:translateY(-2px) rotate(-6deg)}
+}
+/* home grid: wider Today's Play, Plixie live card moves down */
+@media(min-width:1100px){
+#s-home .sc{grid-template-areas:"gr gr gr gr gr gr gr gr st st st st" "qa qa qa qa qa qa qa qa qa qa qa qa" "td td td td td td td td wk wk wk wk" "sh sh sh sh sh sh sh sh sh cr cr cr" "sp sp sp sp sp sp sp sp sp cr cr cr" "nw nw nw nw nw nw nw nw pl pl pl pl" "nh nh nh nh nh nh nh nh pl pl pl pl" "rc rc rc rc rc rc rc rc cv cv cv cv" "mq mq mq mq mq mq mq mq mq mq mq mq"}
+}
+@media(min-width:641px) and (max-width:1099px){
+#s-home .sc{grid-template-areas:"gr gr" "st st" "qa qa" "td td" "wk cv" "sh sh" "sp sp" "cr cr" "nw nw" "nh nh" "pl pl" "rc rc" "mq mq"}
+}

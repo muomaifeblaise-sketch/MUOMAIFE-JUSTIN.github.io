@@ -1,0 +1,129 @@
+
+/* ===== v35: floating sidebar, header toggle, new transitions, calmer hovers, sturdier grids ===== */
+@media(min-width:501px){
+:root{--sbw:96px;--ez:cubic-bezier(.22,1,.36,1)}
+
+/* floating sidebar (expanded + minimised) */
+#dxnav{left:calc(var(--gut) + 12px);top:12px;bottom:12px;width:calc(var(--sbw) - 24px);padding:12px;border:1px solid var(--line);border-radius:24px;box-shadow:0 22px 48px -24px rgba(0,0,0,.65)}
+.dxind{left:12px;right:12px;transition:transform .5s var(--ez),opacity .3s}
+#dxnav.dxnt .dxind{transition:none}
+.dxsh{display:none!important}
+.dxmin{display:none!important}
+#dxtop{border-bottom:0;background:var(--ink)}
+
+/* sidebar header: logo + hide-sidebar icon */
+.dxhd{position:relative;flex:none;height:44px;margin-bottom:14px;z-index:1;transition:height .6s var(--ez)}
+.dxhd .dxlogo{margin:0;height:44px;width:100%}
+.dxtg{display:none;position:absolute;right:0;top:4px;width:36px;height:36px;border-radius:12px;place-items:center;color:var(--t3);transition:background .3s,color .3s,top .6s var(--ez),right .6s var(--ez)}
+.dxtg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dxtg:focus-visible{outline:2px solid var(--pur);outline-offset:2px}
+.dxn{transition:color .25s,background .25s}
+}
+@media(min-width:1100px){
+body{--sbw:252px}
+body.dx-min{--sbw:96px}
+.dxtg{display:grid}
+.dxhd .dxlogo{width:calc(100% - 44px)}
+body.dx-min .dxhd{height:92px}
+body.dx-min .dxhd .dxlogo{width:100%}
+body.dx-min .dxtg{top:52px;right:5px}
+body.dx-min .dxlogo .w{position:absolute;left:50px}
+}
+@media(hover:hover) and (min-width:501px){
+.dxtg:hover{background:var(--s2);color:var(--cream)}
+.dxn:hover:not(.on){transform:none;color:var(--cream);background:color-mix(in srgb,var(--cream) 7%,transparent)}
+.dxn:hover svg{animation:none}
+}
+
+/* page transitions: each kind of navigation moves differently */
+@media(min-width:501px){
+.i-t{animation:dxInT .65s var(--ez)}.o-t{animation:dxOutT .3s ease forwards}
+.i-f{animation:dxInF .55s var(--ez);box-shadow:none}.o-f{animation:dxOutF .3s ease forwards}
+.i-b{animation:dxInB .55s var(--ez)}.o-b{animation:dxOutB .3s ease forwards;box-shadow:none}
+body.dx-solo .s.i-f,body.dx-solo .s.i-t{animation:dxInZ .6s var(--ez)}
+body.dx-solo .s.o-f,body.dx-solo .s.o-t{animation:dxOutZ .3s ease forwards}
+.rise .sc>*,.rise .grid>*{animation:dxRise .7s var(--ez) var(--d,0ms) backwards}
+.rise .top{animation:dxRise .55s var(--ez) backwards}
+}
+@keyframes dxInT{from{opacity:0;transform:translateY(18px) scale(.985);}}
+@keyframes dxOutT{to{opacity:0;transform:translateY(-10px) scale(.995)}}
+@keyframes dxInF{from{opacity:0;transform:translateX(44px)}}
+@keyframes dxOutF{to{opacity:0;transform:translateX(-30px)}}
+@keyframes dxInB{from{opacity:0;transform:translateX(-44px)}}
+@keyframes dxOutB{to{opacity:0;transform:translateX(30px)}}
+@keyframes dxInZ{from{opacity:0;transform:scale(.965)}}
+@keyframes dxOutZ{to{opacity:0;transform:scale(1.02)}}
+@keyframes dxRise{from{opacity:0;transform:translateY(14px) scale(.985)}}
+
+/* calm hovers: nothing slides into its neighbour */
+@media(hover:hover) and (min-width:501px){
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn:hover svg{transform:translateX(2px)}
+.card:hover,.tx-row:hover,.rw:hover,.dxw:hover,.dxw.dtd:hover,.dxhint:hover,#s-create .opt:hover,.dxcc:hover,.tpt:hover,.nc:hover,.tile:hover{transform:none;box-shadow:0 12px 26px -16px rgba(0,0,0,.6)}
+.chip:hover:not(.on),.chip.on:hover{transform:none}
+.dxrow:hover,.dxch button:hover,.dxrc button:hover,.dxst div:hover,.dxbars i:hover{transform:none}
+.dxrc button:hover img{transform:none;filter:brightness(1.07)}
+.tp:hover .im,.tp:hover .cp{transform:translateY(-3px)}
+.tp .bm:hover svg{transform:scale(1.12)}
+.pgi:hover .pgc,.pgi:hover .sq{transform:translateY(-3px)}
+.card:hover .ibc,.rw:hover .ibc,.dxrow:hover .pic,.dxa-qa .qa:hover .ibc{transform:none}
+.card:hover svg.i,.rw:hover svg.i{animation:none}
+button:hover:active,.tp:hover:active{transform:scale(.98)}
+}
+
+/* proportions: nothing squeezed */
+@media(min-width:501px){
+.card,.dxw,.dxhint,.dxc,.dxrow,.dxst div{min-width:0}
+.btn,.chip,.pill2,.dxrow .go,.dxw h3 small,.sec button{white-space:nowrap}
+.sec{gap:12px}.dxw h3{gap:12px}.dxw h3 small{flex:none}
+.dxa-qa{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dxa-qa .qa{white-space:nowrap}
+.dxcc{height:auto;min-height:76px}
+.dxst small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))!important;gap:22px 16px!important}
+.dxhint small:empty{display:none}
+.dxmq,.dxw.dmq,.dxkeys,.dxcol,#s-explore .sc>.field{display:none!important}
+.dxa-gr{padding-right:180px}.dxa-gr .h1{font-size:34px}.dxa-gr>img,.dxa-gr>.hplx{width:130px!important}
+.dxbar:not(:has(.dxcol,.dxst,.dxw)){display:none}
+#s-comm .sc>.btn{grid-column:1/-1!important;justify-self:start;width:auto!important;min-width:220px!important;padding:0 24px!important}
+#s-create .sc>.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+
+/* home: grid follows the real width of the page, so it adapts when the sidebar minimises */
+#s-home{container:home/inline-size}
+#s-home .sc{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:max-content;gap:18px;
+grid-template-areas:"gr gr gr gr gr gr gr gr st st st st" "qa qa qa qa qa qa qa qa qa qa qa qa" "td td td td td td td td wk wk wk wk" "sh sh sh sh sh sh sh sh cr cr cr cr" "sp sp sp sp sp sp sp sp cr cr cr cr" "nw nw nw nw nw nw nw nw pl pl pl pl" "nh nh nh nh nh nh nh nh pl pl pl pl" "rc rc rc rc rc rc rc rc cv cv cv cv"}
+@container home (max-width:959px){
+.dxa-st{min-height:88px}
+#s-home .sc{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"gr gr" "st st" "qa qa" "td td" "wk cv" "sh sh" "sp sp" "cr pl" "nw nw" "nh nh" "rc rc"}
+}
+@container home (max-width:640px){
+#s-home .sc{grid-template-columns:minmax(0,1fr);grid-template-areas:"gr" "st" "qa" "td" "wk" "cv" "sh" "sp" "cr" "nw" "nh" "pl" "rc"}
+.dxa-gr{padding-right:140px}.dxa-gr .h1{font-size:30px}.dxa-gr>img,.dxa-gr>.hplx{width:96px!important}.dxa-qa{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+}
+
+
+/* Start a Play: fills the greeting row, boxed pattern, no glow */
+@media(min-width:501px){
+.btn.arcs.dxa-st{height:auto!important;min-height:100%;align-self:stretch;justify-content:flex-start;padding:24px 28px!important;border-radius:26px;box-shadow:none;overflow:hidden}
+.btn.arcs.dxa-st:before{display:none}
+.btn.arcs.dxa-st:after{content:"";display:block;position:absolute;right:-18px;bottom:-34px;width:210px;height:210px;border:0;border-radius:0;box-shadow:none;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20200%20200%22%3E%3Crect%20x=%220%22%20y=%220%22%20width=%22200%22%20height=%22200%22%20rx=%2252%22%20fill=%22%230b0b0b%22%20fill-opacity=%220.08%22/%3E%3Crect%20x=%2226%22%20y=%2226%22%20width=%22174%22%20height=%22174%22%20rx=%2244%22%20fill=%22%230b0b0b%22%20fill-opacity=%220.14%22/%3E%3Crect%20x=%2252%22%20y=%2252%22%20width=%22148%22%20height=%22148%22%20rx=%2236%22%20fill=%22%230b0b0b%22%20fill-opacity=%220.20%22/%3E%3Crect%20x=%2278%22%20y=%2278%22%20width=%22122%22%20height=%22122%22%20rx=%2228%22%20fill=%22%230b0b0b%22%20fill-opacity=%220.26%22/%3E%3C/svg%3E") center/contain no-repeat;rotate:-8deg;pointer-events:none;transition:transform .6s var(--ez)}
+.dxa-st>span{gap:14px!important;position:relative;z-index:1}
+.dxa-st>span>svg.i{box-sizing:content-box;width:20px;height:20px;padding:10px;border-radius:14px;background:rgba(10,10,10,.12);animation:none}
+.dxa-st b{font-size:22px!important;letter-spacing:-.02em}
+.dxa-st>span>span>span{font-size:13px!important;opacity:.7!important}
+.dxa-st>svg.i{display:none}
+}
+@media(hover:hover) and (min-width:501px){
+.btn.arcs.dxa-st:hover:after{transform:rotate(14deg) scale(1.08)}
+}
+.btn.arcs.dxa-st:active:after{transform:rotate(22deg) scale(1.16)}
+
+/* no status labels */
+.dxgs,.dxlogo .dxon,.dxmasb i{display:none!important}
+/* no glow, no beeping dots, no blur anywhere */
+.dxgs i,.dxw.dtd .dtd-tag i,.dxw.dcv .live i,.dxsn i,.dxmasb i{animation:none!important}
+.scan:after,.qscan .box:after{box-shadow:none}
+.dxcs-amb{display:none!important}
+.dxcs-track{filter:none!important}
+*,*:before,*:after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

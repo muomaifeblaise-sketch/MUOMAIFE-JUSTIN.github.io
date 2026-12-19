@@ -1,0 +1,34 @@
+/* ===== v51: no system scrollbars, smooth scroll, flyers scale to any ratio (Flyer Flash desktop) ===== */
+/* 1 · Scrolling everywhere works with touch, wheel, trackpad and keys, with no scrollbar drawn */
+*{scrollbar-width:none!important;-ms-overflow-style:none!important}
+*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important;background:transparent!important}
+html,body,.s,.sc,.sx-sc,.pf-sc,.pf-log,.dsbd,.sheet,.ixl,.sx-tpls,.ffside{scroll-behavior:smooth;overscroll-behavior-y:contain}
+@media(min-width:1024px){
+/* 2 · Template picker: a bordered app-style panel that scrolls inside itself */
+body.dx-sx #s-studio .sx-tpls{box-sizing:border-box;max-height:clamp(230px,38vh,430px);padding:14px 14px 34px;margin:0;border:1px solid var(--line);border-radius:22px;background:var(--s1);overflow-y:auto;overflow-x:hidden;scroll-padding:14px;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent)}
+/* 3 · Format (size) picker: scales to the panel, each size shows its real shape */
+body.dx-sx .sx-chips:has(>[data-sx$="ratio"]){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding:12px;margin-top:10px;border:1px solid var(--line);border-radius:20px;background:var(--s1)}
+body.dx-sx .sx-chips:has(>[data-sx$="ratio"]) .chip{height:auto;min-height:78px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 8px;border-radius:14px;white-space:normal;text-align:center;line-height:1.2;font-size:12px}
+.chip .rg{display:block;flex:none;height:28px;max-width:50px;aspect-ratio:var(--ra,1);border:2px solid currentColor;border-radius:4px;opacity:.7;transition:background .25s,opacity .25s}
+.chip.on .rg{opacity:1;background:color-mix(in srgb,currentColor 28%,transparent)}
+/* 4 · Live preview: the flyer fits its stage at any ratio and its type scales with it */
+body.dx-sx .pvst{height:clamp(270px,34vh,340px)}
+#ffpvc{--u:1.8px;box-sizing:border-box;padding:calc(var(--u)*6);gap:calc(var(--u)*2.4);border-radius:calc(var(--u)*6);overflow:hidden}
+#ffpvc small{font-size:max(6px,calc(var(--u)*4.2))}
+#ffpvc h3{font-size:max(9px,calc(var(--u)*10.5));line-height:1.05}
+#ffpvc p,#ffpvc .m{font-size:max(6.5px,calc(var(--u)*5.2))}
+#ffpvc b{padding:calc(var(--u)*3) calc(var(--u)*6);font-size:max(6.5px,calc(var(--u)*4.8))}
+#ffpvc em{font-size:max(6px,calc(var(--u)*4.6))}
+#ffpvc.ls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:calc(var(--u)*7);row-gap:calc(var(--u)*2.4);align-items:start;align-content:center}
+#ffpvc.ls small{grid-column:1;grid-row:1}#ffpvc.ls h3{grid-column:1;grid-row:2}#ffpvc.ls p{grid-column:1;grid-row:3}
+#ffpvc.ls .m{grid-column:2}#ffpvc.ls b{grid-column:2;grid-row:3;align-self:end;margin:0}#ffpvc.ls em{grid-column:1/-1;grid-row:4}
+/* 5 · Results grids follow the flyer shape */
+body.dx-sx :is(#s-sresults,#s-smore) .sx-grid[data-fr=ls]{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))!important}
+body.dx-sx :is(#s-sresults,#s-smore) .sx-grid[data-fr=sq]{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important}
+body.dx-sx :is(#s-sresults,#s-smore) .sx-grid[data-fr=st]{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+/* 6 · Detail, edit and export previews: fit the column and the window height */
+body.dx-sx :is(#s-sdetail #sx-big,#s-sedit .sx-sc,#s-sexport .sx-sc)>.pw,body.dx-sx #s-sdetail #sx-big .pw{width:min(100%,calc(var(--fh,560px)*var(--ar,.75)))!important;max-width:none!important;margin-left:auto;margin-right:auto}
+body.dx-sx #s-sdetail .sx-sc[data-fr=ls]{grid-template-columns:minmax(0,560px) minmax(0,1fr)}
+body.dx-sx #s-sedit .sx-sc[data-fr=ls],body.dx-sx #s-sexport .sx-sc[data-fr=ls]{grid-template-columns:minmax(0,520px) minmax(0,1fr)}
+body.dx-sx #s-sdetail .sx-sc[data-fr=sq]{grid-template-columns:minmax(0,440px) minmax(0,1fr)}
+}

@@ -1,0 +1,87 @@
+
+/* ===== v46: slim side panel that folds into a vertical pill · image + video config ===== */
+/* side panel: slimmer card, folds to a small vertical pill */
+body.dx-ds .ds .dssheet{width:288px}
+body.dx-ds .ds .dssheet.on{height:min(470px,calc(100% - 200px))}
+body.dx-ds .ds.big .dssheet.on{width:316px;height:min(560px,calc(100% - 200px))}
+body.dx-ds .ds .dsbd{padding:0 14px 16px}
+body.dx-ds .dssheet.on.pc,body.dx-ds .ds .dssheet.on.pc{width:44px!important;height:84px!important;border-radius:22px}
+body.dx-ds .dssheet.pc .dshd{flex-direction:column;align-items:center;justify-content:center;gap:11px;height:100%;width:100%;padding:0;box-sizing:border-box}
+body.dx-ds .dssheet.pc .dshd:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--pur);box-shadow:0 0 0 3px color-mix(in srgb,var(--pur) 28%,transparent)}
+body.dx-ds .dssheet.pc .dshd b{display:none}
+body.dx-ds .dssheet.pc .dshd>span,body.dx-ds .dssheet.pc .dshd [data-ds=close]{display:none}
+body.dx-ds .dssheet .dxpi{display:none}
+body.dx-ds .dssheet.pc .dxpi{display:grid;place-items:center;color:var(--cream)}
+body.dx-ds .dssheet.pc .dxpi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.dx-ds .dssheet.pc .dsgrab{display:none}
+/* readable property rows: sentence-case labels, steady columns */
+body.dx-ds .dssheet .dsr>span,body.dx-ds .dssheet .dse>span,body.dx-ds .dssheet .dsse>span,body.dx-ds .dssheet .dsc>span,body.dx-ds .dssheet .dstg>span{text-transform:none;letter-spacing:0;font-weight:500;font-size:12.5px;line-height:1.25;color:var(--t2)}
+body.dx-ds .dssheet .dstg>span{color:var(--cream);font-weight:600;font-size:13px}
+body.dx-ds .dssheet .dsr{grid-template-columns:88px minmax(0,1fr) 42px;gap:8px}
+body.dx-ds .dssheet .dsr output{text-transform:none;letter-spacing:0;font-size:11.5px;white-space:nowrap}
+body.dx-ds .dssheet .dsse{grid-template-columns:88px minmax(0,1fr)}
+body.dx-ds .dssheet .dsc span{width:88px}
+body.dx-ds .dssheet .dsn>span{font-size:11px;font-weight:600;color:var(--t3);text-transform:none;letter-spacing:.02em}
+body.dx-ds .dssheet .dsg2 h5{font-size:11px;letter-spacing:.07em;margin:2px 0 8px}
+body.dx-ds .dssheet .dsg2 h6{font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--t2);margin:10px 0 4px}
+body.dx-ds .dssheet .dsbt{white-space:nowrap;font-size:12px;padding:0 12px;height:36px;flex:0 1 auto}
+body.dx-ds .dssheet .dsbr{gap:6px}
+body.dx-ds .dssheet .dsbr.two .dsbt{flex:1 1 calc(50% - 3px)}
+body.dx-ds .dssheet .dstabs button,body.dx-ds .dssheet .dscp button{font-size:12px;padding:0 12px;height:30px;letter-spacing:0;text-transform:none;white-space:nowrap}
+body.dx-ds .dssheet .dshint{font-weight:500;font-size:12px;line-height:1.45;letter-spacing:0;text-transform:none}
+body.dx-ds .dssheet .dsplace{grid-template-columns:auto 1fr;grid-template-areas:"pad dp" "pr pr";gap:12px;justify-items:center}
+body.dx-ds .dssheet .dsplace .dspad{grid-area:pad}body.dx-ds .dssheet .dsplace .dsdp{grid-area:dp}
+body.dx-ds .dssheet .dsplace .dspr{grid-area:pr;display:flex;flex-wrap:wrap;gap:6px;width:100%}
+body.dx-ds .dssheet .dsplace .dspr button{flex:1 1 auto;height:32px;padding:0 10px;border-radius:10px;background:var(--s2);color:var(--cream);font:600 12px var(--bd);white-space:nowrap}
+body.dx-ds .dssheet .dsrow2{display:grid;grid-template-columns:1fr;gap:6px}
+body.dx-ds .dssheet .dsrow2 small{font-size:11.5px;font-weight:600;color:var(--t2)}
+/* design health rows: message on top, actions underneath */
+.dssheet .dshi{flex-wrap:wrap;align-items:flex-start;row-gap:8px;column-gap:8px;padding:10px 12px}
+.dssheet .dshi i{margin-top:5px}
+.dssheet .dshi span{flex:1 1 calc(100% - 22px);min-width:0;font-size:12.5px;line-height:1.4;text-transform:none;letter-spacing:0;font-weight:500}
+.dssheet .dshi button{flex:0 0 auto;height:30px;padding:0 12px;white-space:nowrap}
+.dssheet .dshi button:first-of-type{margin-left:16px}
+/* layers tree */
+.dstree{display:flex;flex-direction:column;gap:3px}
+.dstree .nm,.dstree .dsfh,.dstree .dslr,.dstree small{text-transform:none!important;letter-spacing:0!important}
+.dstree .dslr .nm{font-weight:500}.dstree .dslr.dsgrow .nm,.dstree .dsfh .nm{font-weight:700}
+.dstree .dsfh{display:flex;align-items:center;gap:4px;padding:6px 8px 6px 4px;margin-top:6px;border-radius:12px;font:700 12.5px var(--bd);color:var(--cream)}
+.dstree .dsfh.cur{background:color-mix(in srgb,var(--pur) 14%,transparent)}
+.dstree .dsfh .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.dstree .dsfh small,.dstree .dsgrow small{color:var(--t3);font:600 10.5px var(--bd);padding:0 4px}
+.dstree .ti{display:grid;place-items:center;width:22px;color:var(--t2);flex:none}
+.dstree .dstw{width:22px;height:26px;display:grid;place-items:center;flex:none;border-radius:8px;background:none;color:var(--t2);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.dstree .dstw.shut{transform:rotate(-90deg)}
+.dstree .dslr{margin:0;padding:3px 4px 3px calc(8px + var(--d,1)*14px);min-height:34px;font-size:12.5px;cursor:pointer;background:transparent}
+.dstree .dslr:hover{background:var(--s2)}
+.dstree .dslr.on{background:color-mix(in srgb,var(--pur) 26%,var(--s2))}
+.dstree .dslr.dsgrow{padding-left:calc(2px + var(--d,1)*14px);font-weight:600}
+.dstree .dslr .nm,.dstree .dsfh .nm{display:block!important;width:auto!important}
+.dstree .dslr .nm{flex:1;min-width:0;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dstree .dslr button:not(.dstw){width:26px;height:26px;opacity:.55}.dstree .dslr:hover button:not(.dstw){opacity:1}
+.dstree .dslr.hid .nm{opacity:.5}
+.dstree .dslr button,.dstree .dsfh button{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-width:0!important}
+.dstree .dslr .dstw{width:22px!important}
+.dstree .dslr.on button:not(.dstw){opacity:.9}
+
+/* layers: drag to reorder (rows follow the cursor, neighbours slide out of the way) */
+.dstree .dslr,.dstree .dsfh{position:relative}
+body.dx-ds .dstree .dslr,body.dx-ds .dstree .dsfh{cursor:grab}
+body.dx-ds .dstree .dslr::before,body.dx-ds .dstree .dsfh::before{content:"";position:absolute;left:3px;top:50%;width:6px;height:14px;margin-top:-7px;background:radial-gradient(circle,var(--t3) 1.1px,transparent 1.5px) 0 0/6px 5px;opacity:0;transition:opacity .15s;pointer-events:none}
+body.dx-ds .dstree .dslr:hover::before,body.dx-ds .dstree .dsfh:hover::before{opacity:.8}
+.dstree.dsdrag .dslr,.dstree.dsdrag .dsfh{will-change:transform}
+.dstree.dsdrag .dslr:not(.dsdgblk),.dstree.dsdrag .dsfh:not(.dsdgblk){transition:transform .24s cubic-bezier(.2,.85,.25,1)!important}
+.dstree.dsdrag .dslr:not(.on):not(.dsdt):hover{background:transparent}
+.dssheet .dstree .dslr.dsdgblk,.dssheet .dstree .dsfh.dsdgblk{transition:none!important;z-index:6;background:color-mix(in srgb,var(--pur) 16%,transparent)!important;border-color:color-mix(in srgb,var(--pur) 32%,transparent)!important;box-shadow:0 10px 22px -12px rgba(0,0,0,.55)!important}
+.dssheet .dstree .dsdgblk.settle{transition:transform .18s cubic-bezier(.2,.85,.25,1)!important}
+.dssheet .dstree .dslr.dsdt{background:color-mix(in srgb,var(--pur) 22%,var(--s2))!important}
+.dstree.dsfdrag .dslr,.dstree.dsfdrag .dshint{display:none}
+body.dsdragging,body.dsdragging *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
+@media(prefers-reduced-motion:reduce){.dstree.dsdrag .dslr:not(.dsdgblk),.dstree.dsdrag .dsfh:not(.dsdgblk){transition:none!important}}
+.dstree .dsrn{width:100%;height:26px;border-radius:8px;background:var(--s1);border:1px solid var(--pur);color:var(--cream);font:600 12.5px var(--bd);padding:0 8px;outline:0;box-sizing:border-box}
+/* video + image config */
+.dsg2 .dxvt{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:var(--s2);margin-bottom:8px}
+.dsg2 .dxvt i{flex:none;width:44px;height:44px;border-radius:9px;background:#000 center/cover no-repeat}
+.dsg2 .dxvt span{font:600 12px var(--bd);color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsg2 .dxvt small{display:block;font:500 11px var(--bd);color:var(--t2);margin-top:2px}
+.dsl .dsi video{width:100%;height:100%;display:block;pointer-events:none}

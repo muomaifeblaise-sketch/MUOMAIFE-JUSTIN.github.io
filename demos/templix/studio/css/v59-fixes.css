@@ -1,0 +1,11 @@
+
+/* Templates hub: breathing room between the category grid, the Plixie card and the share card */
+.tpg{margin-bottom:18px}
+.card .chips{padding-bottom:0!important;margin-top:10px!important}
+.tpg+.card{margin-top:0}
+/* Plixie panel: sits above the right rail, and its floating images stay inside it */
+#pfx{z-index:30!important;right:0!important;overflow:hidden}
+#pfx .dxdec{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#pfx .pf-s{z-index:2;-webkit-mask-image:linear-gradient(transparent 0,#000 40px);mask-image:linear-gradient(transparent 0,#000 40px)}
+/* tapping Plixie on Home opens her panel */
+.hplx{cursor:pointer}

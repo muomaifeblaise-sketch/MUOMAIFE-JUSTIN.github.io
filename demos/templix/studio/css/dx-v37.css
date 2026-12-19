@@ -1,0 +1,36 @@
+
+/* ===== v37: Insights thread = a proper desktop comment dialog ===== */
+@keyframes ixDlg{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@media(min-width:501px){
+#ixs .ixbd{background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ixs .ixpn{left:0;right:0;top:0;bottom:0;margin:auto;width:min(640px,calc(100% - 48px));height:min(84%,800px);border-radius:20px;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(0,0,0,.85);animation:ixDlg .3s cubic-bezier(.22,1,.36,1)}
+#ixs .ixh0{padding:14px 18px;gap:12px}
+#ixs .ixth{width:40px;height:40px;border-radius:10px}
+#ixs .ixl{padding:18px 22px 8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#ixs .ixm{gap:12px;margin-bottom:18px}
+#ixs .ixm.sub{margin-left:46px;margin-top:-6px}
+#ixs .ixh{margin-bottom:2px;gap:8px}
+#ixs .ixh b{font:600 13.5px var(--hd)}
+#ixs .ixh span{font:400 12px var(--bd)}
+#ixs .ixbub{background:none;padding:0;border-radius:0;display:block}
+#ixs .ixbub p{font:400 14px/1.5 var(--bd);color:var(--cream)}
+#ixs .ixim{max-width:min(100%,340px);max-height:240px}
+#ixs .ixproj,#ixs .ixfile{max-width:340px}
+#ixs .ixst{width:96px}
+#ixs .ixac{gap:18px;margin-top:5px}
+#ixs .ixac button{font:600 12px var(--bd);color:var(--t3);transition:color .2s}
+#ixs .ixac button:hover{color:var(--cream)}
+#ixs .ixac button.on{color:var(--pur)}
+#ixs .ixrxs{margin-top:6px}
+#ixs .ixrxs button{padding:1px 8px 1px 2px;font-size:11.5px}
+#ixs .ixdock{padding:10px 18px 16px}
+#ixs .ixtb{gap:2px;margin-bottom:8px}
+#ixs .ixtb button{flex:none;width:36px;height:36px;padding:0;border-radius:10px;justify-content:center;transition:background .2s,color .2s}
+#ixs .ixtb button span{display:none}
+#ixs .ixtb button:hover{background:var(--s2);color:var(--cream)}
+#ixs .ixrow input{height:42px}
+#ixs .ixsend{width:42px;height:42px}
+#ixs .ixpp{max-height:190px}
+#ixs .ixeg{grid-template-columns:repeat(12,1fr)}
+#ixs .ixsg2{grid-template-columns:repeat(6,1fr)}
+}

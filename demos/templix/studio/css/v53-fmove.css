@@ -1,0 +1,6 @@
+/* frames: the whole strip above a frame is a grab handle (was only the small name text) */
+#dsworld .dsft{width:100%;box-sizing:border-box;top:calc(-36px/var(--z));height:calc(36px/var(--z));display:flex;align-items:center;gap:calc(7px/var(--z));padding:0 0 calc(3px/var(--z));cursor:grab!important;touch-action:none;user-select:none;-webkit-user-select:none}
+#dsworld .dsft::before{content:"";flex:none;width:calc(12px/var(--z));height:calc(16px/var(--z));background:radial-gradient(circle,currentColor 0 30%,transparent 36%) 0 0/calc(6px/var(--z)) calc(6px/var(--z));opacity:.75}
+#dsworld .dsft:active{cursor:grabbing!important}
+#dsworld .dsf.cur .dsft{color:var(--lime)}
+.ds.lightcv #dsworld .dsf.cur .dsft{color:#6b3fd6}

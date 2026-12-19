@@ -1,0 +1,19 @@
+
+/* ===== v45: side panel = slim pill that expands on hover/tap, follows selection ===== */
+body.dx-ds .dssheet{transition:height .55s cubic-bezier(.34,1.25,.64,1),width .45s cubic-bezier(.22,1,.36,1),border-radius .45s cubic-bezier(.22,1,.36,1),opacity .3s,box-shadow .3s}
+body.dx-ds .dssheet.on{height:min(520px,calc(100% - 190px))}
+body.dx-ds .dssheet .dsbd{transition:opacity .25s ease .12s,transform .4s cubic-bezier(.22,1,.36,1) .08s,filter .25s}
+body.dx-ds .dssheet .dshd{transition:padding .3s}
+body.dx-ds .dssheet .dshd b[data-sel]:not([data-sel=""])::after{content:" · " attr(data-sel);font-weight:500;color:var(--t2);display:none}
+body.dx-ds .dssheet.on.pc{height:46px!important;width:236px!important;border-radius:23px;cursor:pointer;overflow:hidden;box-shadow:0 10px 28px -12px rgba(0,0,0,.7)}
+body.dx-ds .dssheet.pc .dsbd{opacity:0;transform:scale(.96) translateY(-6px);filter:blur(5px);pointer-events:none;transition:opacity .14s ease,transform .24s ease,filter .2s ease}
+body.dx-ds .dssheet.pc .dshd{width:100%;box-sizing:border-box;padding:0 6px 0 18px;height:44px;margin:0}
+body.dx-ds .dssheet.pc .dshd b{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;font-size:13px}
+body.dx-ds .dssheet.pc .dshd b[data-sel]:not([data-sel=""])::after{display:inline}
+body.dx-ds .dssheet.pc .dshd span,body.dx-ds .dssheet.pc [data-ds=expand]{display:none}
+body.dx-ds .dssheet.pc:hover{box-shadow:0 12px 32px -10px rgba(0,0,0,.75)}
+/* selected layer row: stronger highlight + arrival pulse */
+.dssheet .dslr.on{background:color-mix(in srgb,var(--pur) 26%,var(--s2));border-color:var(--pur);box-shadow:inset 3px 0 0 var(--pur)}
+.dssheet .dslr.flash{animation:dslrFlash 1.2s cubic-bezier(.22,1,.36,1)}
+@keyframes dslrFlash{0%{box-shadow:inset 3px 0 0 var(--pur),0 0 0 0 color-mix(in srgb,var(--pur) 70%,transparent)}60%{box-shadow:inset 3px 0 0 var(--pur),0 0 0 8px transparent}100%{box-shadow:inset 3px 0 0 var(--pur),0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){body.dx-ds .dssheet,body.dx-ds .dssheet .dsbd{transition-duration:.01s}.dssheet .dslr.flash{animation:none}}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(d){if(matchMedia("(max-width:820px), (pointer:coarse) and (max-width:1100px)").matches)d.classList.add("mob")})(document.documentElement)</script>
+<script>if(self===top)location.replace("index.html#projects")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects — Justin Muomaife</title>
+<meta name="description" content="Websites and web apps built by Justin Muomaife.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/work.css">
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body class="wk">
+<section class="wk-track" id="track">
+ <div class="wk-sticky">
+  <h1>What I’ve built</h1>
+  <div class="wk-stage" id="stage"></div>
+  <div class="wk-dots" id="dots"></div>
+  <button class="pill fill" id="all" type="button">Explore all projects</button>
+ </div>
+</section>
+<section class="wk-all" id="gridWrap"><h2>All projects</h2><div class="wk-grid" id="grid"></div></section>
+<div class="wk-view" id="view" aria-hidden="true" role="dialog" aria-label="Project viewer">
+ <header><button class="pill fill" id="vx" type="button" aria-label="Back to projects">← Back</button><b id="vn"></b><div id="tabs"></div><div id="dev" hidden><button class="pill" data-d="desktop">Desktop</button><button class="pill" data-d="mobile">Mobile</button></div></header>
+ <div id="screen"></div>
+</div>
+<script>/* the 4 MB Kingstech demo bundle is desktop-only; phones open demos/kingstech-preview.html when asked */if(!document.documentElement.classList.contains("mob"))document.write('<script src="js/kingstech-demo.js"><\/script>')</script>
+<script src="js/work.js"></script>
+<script src="js/work-ui.js"></script>
+<script src="js/transition.js"></script>
+</body>
+</html>

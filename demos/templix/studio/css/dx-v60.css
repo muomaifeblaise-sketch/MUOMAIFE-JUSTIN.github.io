@@ -1,0 +1,46 @@
+
+/* ===== v60: light-mode contrast, always-visible carousel controls, mono Pixie, studio mark ===== */
+/* 1. Light mode: stronger text + outlines so surfaces stop blending into the page */
+#app.lt{--line:rgba(17,17,17,.14)!important;--t2:rgba(17,17,17,.76)!important;--t3:rgba(17,17,17,.6)!important;--ring:rgba(17,17,17,.26)}
+#app.lt .field{box-shadow:inset 0 0 0 1px rgba(17,17,17,.2)}
+#app.lt .v60r{background-color:var(--v60bg)!important}
+#app.lt .toast{color:#fff}
+/* hard-coded dark text on a theme-cream surface turns black-on-black in light mode */
+#app.lt [style*="background:var(--cream)"]{color:#fff!important}
+#app.lt [style*="background:var(--cream)"] *{color:inherit!important}
+#app.lt .opt[data-p]{background:var(--v60card,#3a3a40)!important;color:#fff!important;box-shadow:none}
+#app.lt .opt[data-p],#app.lt .opt[data-p] *{color:#fff!important;opacity:1!important;-webkit-text-fill-color:#fff!important}
+#app.lt .opt[data-p] img{opacity:1!important}
+/* 2. Dark buttons always carry light text (Accept the Play) */
+#app .dxw .pill2{color:#fff!important;box-shadow:0 0 0 1.5px rgba(255,255,255,.28)}
+#app .dxw .pill2 svg{stroke:currentColor}
+/* 3. Carousel controls: always visible, high contrast, in both modes */
+#app .dxcs-pill{background:#16161b;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 14px 34px -14px rgba(0,0,0,.55)}
+#app .dxcs-b{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.38)}
+#app .dxcs-b svg{fill:none;stroke:currentColor;stroke-width:2}
+#app .dxcs-b:hover{background:#fff;color:#111;transform:scale(1.06)}
+#app .dxcs-dots i{background:rgba(255,255,255,.4)}
+#app .dxcs-dots button:hover i{background:rgba(255,255,255,.65)}
+#app .dxcs-dots .on i{background:rgba(255,255,255,.32)}
+#app .dxcs-dots i:after{background:#fff}
+#app .dxcs-b:focus-visible,#app .dxcs-dots button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#app.lt .dxcs-ttl span{color:var(--t2)}
+/* 4. Design Studio: the normal full-colour Pixie, not the lime-tinted one */
+body.dx-ds .islpill .islpd,body.dx-ds .tmk,body.dx-ds svg.i[data-fx=spark]{background-color:transparent!important;background-image:var(--tmk)!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-blend-mode:normal!important;-webkit-mask:none!important;mask:none!important}
+body.dx-ds .islpill .islpd{width:20px!important;height:20px!important}
+/* 5. Sparkle icons on buttons use the mono mark (set from script) */
+#app.lt svg.i[data-fx=spark]{background-image:var(--tmk-bw,var(--tmk))}
+/* 6. Plixie page follows the light theme: its own dark palette is remapped to the theme surfaces */
+#app.lt #pfx{--pl-bg:var(--ink);--pl-card:var(--s1);--pl-card2:var(--s2);--pl-line:rgba(17,17,17,.16);color:var(--cream)}
+#app.lt #pfx .pf-ib,#app.lt #pfx .pf-for button{background:rgba(17,17,17,.1);color:var(--cream)}
+#app.lt #pfx .pf-me{background:var(--s2);border-color:rgba(17,17,17,.22)}
+#app.lt #pfx .pf-sw i,#app.lt #pfx .pf-m .sw i{border-color:rgba(17,17,17,.24)}
+#app.lt #pfx .pf-bar{background:linear-gradient(var(--ink) 70%,transparent)}
+#app.lt #pfx .pf-in,#app.lt #pfx input,#app.lt #pfx textarea{color:var(--cream)}
+#app.lt #pfx ::placeholder{color:var(--t3);opacity:1}
+/* Sparks cards: normal black-and-white Pixie with a thin light rim so it reads on the tinted card */
+#app.lt .opt[data-p] img{filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 .5px #fff)}
+#app.lt #pfx .pf-in{background:var(--s1);border-color:rgba(17,17,17,.3)}
+#app.lt #pfx .pf-bub{background:rgba(255,255,255,.96);color:var(--cream)}
+#app.lt #pfx .pf-av span,#app.lt #pfx .pf-m .mav{background:var(--s2)}
+#app.lt #pfx .pf-tr small{color:#fff}

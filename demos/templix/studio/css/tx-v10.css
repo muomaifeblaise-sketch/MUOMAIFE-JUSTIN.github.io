@@ -1,0 +1,6 @@
+
+#app .tx-t.w{display:grid;grid-template-columns:minmax(0,1fr) 78px;grid-template-rows:auto 1fr auto;column-gap:14px;padding:16px 18px 14px 16px}
+#app .tx-t.w>b{grid-column:1;grid-row:1;max-width:none}
+#app .tx-t.w>small{grid-column:1;grid-row:2;max-width:none;align-self:start;margin-top:4px}
+#app .tx-t.w>.tx-pl2{position:static;grid-column:1;grid-row:3;justify-self:start;align-self:end}
+#app .tx-t.w>svg{position:static!important;grid-column:2;grid-row:1/4;align-self:center;justify-self:center;width:74px!important;height:74px!important;margin:-14px 0 0 0!important;rotate:-8deg;opacity:.75}
